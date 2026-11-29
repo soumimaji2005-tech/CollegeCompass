@@ -1,0 +1,34 @@
+package com.collegecompass.backend.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.collegecompass.backend.entity.College;
+import com.collegecompass.backend.service.CollegeService;
+
+@RestController
+@RequestMapping("/api/colleges")
+public class CollegeController {
+
+    private final CollegeService collegeService;
+
+    public CollegeController(CollegeService collegeService) {
+        this.collegeService = collegeService;
+    }
+
+    @PostMapping
+    public College addCollege(@RequestBody College college) {
+        return collegeService.addCollege(college);
+    }
+
+    @GetMapping
+    public List<College> getAllColleges() {
+        return collegeService.getAllColleges();
+    }
+}
+
