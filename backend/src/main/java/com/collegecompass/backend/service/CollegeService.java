@@ -23,4 +23,9 @@ public class CollegeService {
     public List<College> getAllColleges() {
         return collegeRepository.findAll();
     }
+
+    public College getCollegeById(Long id) {
+        return collegeRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("College not found with id: " + id));
+    }
 }
