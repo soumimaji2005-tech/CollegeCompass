@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.collegecompass.backend.entity.College;
 import com.collegecompass.backend.service.CollegeService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/colleges")
 public class CollegeController {
@@ -25,9 +27,14 @@ public class CollegeController {
     }
 
     @PostMapping
-    public College addCollege(@RequestBody College college) {
-        return collegeService.addCollege(college);
-    }
+public College addCollege(@Valid @RequestBody College college) {
+    return collegeService.addCollege(college);
+}
+
+@PutMapping("/{id}")
+public College updateCollege(@PathVariable Long id, @Valid @RequestBody College college) {
+    return collegeService.updateCollege(id, college);
+}
 
     @GetMapping
     public List<College> getAllColleges() {
@@ -38,10 +45,7 @@ public class CollegeController {
     public College getCollegeById(@PathVariable Long id) {
         return collegeService.getCollegeById(id);
     }
-    @PutMapping("/{id}")
-public College updateCollege(@PathVariable Long id, @RequestBody College college) {
-    return collegeService.updateCollege(id, college);
-}
+   
 @DeleteMapping("/{id}")
 public void deleteCollege(@PathVariable Long id) {
     collegeService.deleteCollege(id);
