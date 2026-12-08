@@ -25,4 +25,9 @@ public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotVal
     return ResponseEntity.status(HttpStatus.BAD_REQUEST)
             .body(Map.of("status", 400, "error", "Validation failed", "details", errors));
 }
+@ExceptionHandler(DuplicateResourceException.class)
+public ResponseEntity<Map<String, Object>> handleDuplicate(DuplicateResourceException ex) {
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(Map.of("status", 409, "error", "Conflict", "message", ex.getMessage()));
+}
 }
