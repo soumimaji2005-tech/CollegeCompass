@@ -30,4 +30,9 @@ public ResponseEntity<Map<String, Object>> handleDuplicate(DuplicateResourceExce
     return ResponseEntity.status(HttpStatus.CONFLICT)
             .body(Map.of("status", 409, "error", "Conflict", "message", ex.getMessage()));
 }
+@ExceptionHandler(InvalidCredentialsException.class)
+public ResponseEntity<Map<String, Object>> handleInvalidCredentials(InvalidCredentialsException ex) {
+    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            .body(Map.of("status", 401, "error", "Unauthorized", "message", ex.getMessage()));
+}
 }

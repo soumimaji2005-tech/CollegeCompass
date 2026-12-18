@@ -9,6 +9,9 @@ import com.collegecompass.backend.dto.RegisterRequest;
 import com.collegecompass.backend.dto.UserResponse;
 import com.collegecompass.backend.service.AuthService;
 
+import com.collegecompass.backend.dto.LoginRequest;
+import com.collegecompass.backend.dto.LoginResponse;
+
 import jakarta.validation.Valid;
 
 @RestController
@@ -25,4 +28,8 @@ public class AuthController {
     public UserResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
     }
+    @PostMapping("/login")
+public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+    return authService.login(request);
+}
 }
